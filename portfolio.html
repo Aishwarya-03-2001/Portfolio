@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aishwarya Anand — Frontend-Focused Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0f;
+    --surface: #0e1117;
+    --surface2: #151820;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8eaf0;
+    --text-muted: #6b7385;
+    --text-dim: #3d4454;
+    --accent: #4fffb0;
+    --accent2: #00c4ff;
+    --accent3: #ff6b6b;
+    --glow: rgba(79, 255, 176, 0.15);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-serif: 'Instrument Serif', serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface2: #eef0f4;
+    --border: rgba(0,0,0,0.08);
+    --text: #0d0f14;
+    --text-muted: #6b7385;
+    --text-dim: #a0a8b8;
+    --glow: rgba(0, 100, 255, 0.08);
+    --accent: #0052cc;
+    --accent2: #0084d6;
+    --accent3: #d63031;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-display);
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(79,255,176,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(8,10,15,0.6);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  [data-theme="light"] nav {
+    background: rgba(244,245,247,0.7);
+  }
+
+  .nav-logo {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .theme-toggle {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,255,176,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,255,176,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  [data-theme="light"] .hero-grid-bg {
+    background-image:
+      linear-gradient(rgba(0,82,204,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,82,204,0.05) 1px, transparent 1px);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .orb-1 { width: 600px; height: 600px; background: var(--accent); top: -100px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 0; left: 100px; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero-name .accent-word { color: var(--accent); }
+  .hero-name .serif-word { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+
+  .hero-title {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 500;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #080a0f;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(79,255,176,0.3); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--text);
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Section base */
+  section { padding: 120px 60px; position: relative; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  /* About */
+  #about {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 600; }
+
+  .about-text p em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--accent);
+    font-size: 1.2em;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .about-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .about-card:hover::before { opacity: 1; }
+
+  .about-card-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .about-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .about-card-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* Projects */
+  #projects { background: var(--bg); }
+
+  .projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .project-case {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: border-color 0.3s;
+    background: var(--surface);
+  }
+
+  .project-case:hover { border-color: rgba(79,255,176,0.3); }
+
+  .project-header {
+    padding: 40px 48px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .project-name {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .project-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 500px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .project-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .project-impact-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .project-impact-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .expand-icon {
+    width: 32px; height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    margin-left: auto;
+    transition: all 0.3s;
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .project-case.open .expand-icon {
+    transform: rotate(45deg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .project-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-case.open .project-body { max-height: 600px; }
+
+  .project-body-inner {
+    padding: 0 48px 40px;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .case-block-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .case-block-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .case-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .metric-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .metric-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Skills */
+  #skills {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .skill-group {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-group::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .skill-group:hover::after { transform: scaleX(1); }
+
+  .skill-group:hover {
+    border-color: rgba(79,255,176,0.2);
+    transform: translateY(-4px);
+  }
+
+  .skill-group-icon {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .skill-group-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--text);
+  }
+
+  .skill-bar-bg {
+    width: 60px;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* Differentiators */
+  #different { background: var(--bg); }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .diff-item {
+    padding: 48px;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .diff-item:hover { background: var(--surface2); }
+
+  .diff-item::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 24px; right: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .diff-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .diff-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .diff-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* Experience */
+  #experience { background: var(--surface); border-top: 1px solid var(--border); }
+
+  .exp-timeline {
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 120px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 114px;
+    top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .exp-item:hover::before { border-color: var(--accent); }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    padding-top: 6px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  .exp-content { padding-left: 24px; }
+
+  .exp-company {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .exp-role {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .exp-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* Contact */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,255,176,0.08) 0%, transparent 70%);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .contact-headline {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .contact-headline em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .contact-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+  }
+
+  footer p {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  footer span { color: var(--accent); }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .dot-live {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    margin-right: 6px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, .hero { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .project-body-inner { grid-template-columns: 1fr; }
+    .project-header { grid-template-columns: 1fr; }
+    .exp-timeline::before { left: 0; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .exp-item::before { display: none; }
+    .exp-date { text-align: left; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .projects-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#" class="nav-logo">A<span>.</span>Anand</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-toggle" onclick="toggleTheme()">◐ Toggle</button>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+
+  <div class="hero-eyebrow">
+    <span class="dot-live"></span>
+    Available for new opportunities
+  </div>
+
+  <h1 class="hero-name">
+    Aishwarya<br>
+    <span class="accent-word">Anand</span>
+  </h1>
+
+  <p class="hero-title">
+    Frontend-Focused Full Stack Developer<br>
+    building <span style="color:var(--text)">AI-powered SaaS products</span>
+  </p>
+
+  <p class="hero-tagline">
+    // I design and build scalable, real-time applications used by global clients.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">
+      View Projects ↓
+    </a>
+    <a href="#contact" class="btn-outline">
+      Hire Me →
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">3<span>+</span></span>
+      <span class="stat-label">Years of Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">50<span>+</span></span>
+      <span class="stat-label">Global Clients Served</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <span class="stat-label">AI Systems Shipped</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">30<span>%</span></span>
+      <span class="stat-label">Avg. Perf. Improvement</span>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Product engineer.<br><span style="font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--text-muted)">Not just a developer.</span></h2>
+
+      <p>I'm a <strong>full-stack engineer</strong> who's spent 3+ years building the kind of products that actually ship — scalable SaaS platforms, real-time dashboards, and AI-integrated systems that <em>work in production</em>.</p>
+
+      <p>My work spans <strong>50+ global clients</strong> across the US, Europe, and the Middle East. From trade show management platforms handling live exhibitor data to AI chatbots that autonomously resolve business queries — I own the full journey from architecture to deployment.</p>
+
+      <p>What separates me is the <strong>intersection of strong UI thinking with system-level engineering</strong>. I don't just build what's asked — I ask why, and then build something better. Performance, scalability, and developer experience are non-negotiables.</p>
+
+      <p>Currently building at <strong>Enjen AI & Docbrella</strong>, architecting modular ERP systems and AI-powered automation tools with Next.js, Node.js, and cloud infrastructure.</p>
+    </div>
+
+    <div class="about-visual">
+      <div class="about-card reveal">
+        <div class="about-card-num">01 / Ownership</div>
+        <div class="about-card-title">End-to-End Delivery</div>
+        <div class="about-card-desc">From requirements gathering to production deployment — I own the full lifecycle. No handoffs, no gaps.</div>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-num">02 / Scale</div>
+        <div class="about-card-title">Built for Real Users</div>
+        <div class="about-card-desc">Systems I've built handle real-time data for 50+ concurrent business clients with zero tolerance for downtime.</div>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-num">03 / AI-Native</div>
+        <div class="about-card-title">Beyond Integration</div>
+        <div class="about-card-desc">I don't just plug in AI APIs. I architect intelligent workflows using Dialogflow CX, Vertex AI, LLMs, and voice automation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-label">Featured Work</div>
+      <h2 class="section-title">Case Studies</h2>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);max-width:240px;text-align:right;line-height:1.7;">Click each project to explore the problem, solution, and impact.</p>
+  </div>
+
+  <!-- Project 1 -->
+  <div class="project-case reveal" onclick="toggleProject(this)">
+    <div class="project-header">
+      <div>
+        <div class="project-num">Project 01 · AI/ERP</div>
+        <div class="project-name">AI-Powered ERP System<br><span style="color:var(--accent)">Enjen AI</span></div>
+        <div class="project-subtitle">End-to-end modular ERP covering procurement → inventory → warehouse → shipping with AI-driven automation and real-time data intelligence.</div>
+        <div class="project-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">AI Integrations</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">GCP</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="project-impact-num">4</span>
+        <span class="project-impact-label">Core Modules</span>
+        <div class="expand-icon">+</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-body-inner">
+        <div>
+          <div class="case-block-label">The Problem</div>
+          <div class="case-block-text">Enterprise procurement and inventory operations were siloed, manually intensive, and lacked real-time visibility across supply chain touchpoints — causing delays and errors at scale.</div>
+        </div>
+        <div>
+          <div class="case-block-label">The Solution</div>
+          <div class="case-block-text">Architected a full modular ERP from scratch using Next.js and Node.js with AI-powered automation for procurement workflows, inventory intelligence, and shipment tracking — all connected via unified APIs.</div>
+        </div>
+        <div>
+          <div class="case-block-label">Impact & Metrics</div>
+          <div class="case-metrics">
+            <div class="metric-item"><span class="metric-dot"></span>4 integrated ERP modules shipped</div>
+            <div class="metric-item"><span class="metric-dot"></span>~30% reduction in UI dev time via reusable components</div>
+            <div class="metric-item"><span class="metric-dot"></span>Real-time AI-driven procurement decisions</div>
+            <div class="metric-item"><span class="metric-dot"></span>End-to-end ownership from architecture to deployment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-case reveal" onclick="toggleProject(this)">
+    <div class="project-header">
+      <div>
+        <div class="project-num">Project 02 · Global Platform</div>
+        <div class="project-name">GES Trade Show<br><span style="color:var(--accent2)">Management Platform</span></div>
+        <div class="project-subtitle">Multi-region SaaS platform managing 50+ global exhibitions across US, Europe, and the Middle East — with dynamic pricing, real-time inventory, and exhibitor lifecycle management.</div>
+        <div class="project-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">GraphQL</span>
+          <span class="tag">Microsoft Azure</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="project-impact-num">50+</span>
+        <span class="project-impact-label">Global Exhibitions</span>
+        <div class="expand-icon">+</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-body-inner">
+        <div>
+          <div class="case-block-label">The Problem</div>
+          <div class="case-block-text">Managing 50+ exhibitions across 3 continents with diverse exhibitor needs, pricing rules, and product lifecycles — all requiring real-time admin visibility and synchronization.</div>
+        </div>
+        <div>
+          <div class="case-block-label">The Solution</div>
+          <div class="case-block-text">Built scalable admin dashboards in Next.js with GraphQL APIs for efficient data retrieval, dynamic pricing engines, and Azure cloud infrastructure for multi-region reliability.</div>
+        </div>
+        <div>
+          <div class="case-block-label">Impact & Metrics</div>
+          <div class="case-metrics">
+            <div class="metric-item"><span class="metric-dot"></span>25% improvement in data retrieval via GraphQL</div>
+            <div class="metric-item"><span class="metric-dot"></span>50+ exhibitions managed across 3 regions</div>
+            <div class="metric-item"><span class="metric-dot"></span>Live inventory + dynamic pricing shipped</div>
+            <div class="metric-item"><span class="metric-dot"></span>Azure cloud migration for improved reliability</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project-case reveal" onclick="toggleProject(this)">
+    <div class="project-header">
+      <div>
+        <div class="project-num">Project 03 · AI / Voice</div>
+        <div class="project-name">AI Chatbot + Voice<br><span style="color:var(--accent)">Assistant Platform</span></div>
+        <div class="project-subtitle">Conversational AI chatbot and inbound voice assistant that autonomously resolves business queries and handles client calls — deployed across 50+ businesses.</div>
+        <div class="project-tags">
+          <span class="tag">Dialogflow CX</span>
+          <span class="tag">Vertex AI</span>
+          <span class="tag">Synthflow</span>
+          <span class="tag">Google Cloud</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="project-impact-num">50+</span>
+        <span class="project-impact-label">Clients Automated</span>
+        <div class="expand-icon">+</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-body-inner">
+        <div>
+          <div class="case-block-label">The Problem</div>
+          <div class="case-block-text">50+ businesses were drowning in repetitive client queries and inbound calls — creating high support loads, slow resolution times, and ballooning operational costs.</div>
+        </div>
+        <div>
+          <div class="case-block-label">The Solution</div>
+          <div class="case-block-text">Built a Dialogflow CX + Vertex AI chatbot for real-time query resolution, and a Synthflow-powered voice assistant for autonomous call handling — both deployed and maintained at scale.</div>
+        </div>
+        <div>
+          <div class="case-block-label">Impact & Metrics</div>
+          <div class="case-metrics">
+            <div class="metric-item"><span class="metric-dot"></span>100% autonomous query resolution (no human intervention)</div>
+            <div class="metric-item"><span class="metric-dot"></span>Significant reduction in support ticket volume</div>
+            <div class="metric-item"><span class="metric-dot"></span>Inbound call handling automated for 50+ clients</div>
+            <div class="metric-item"><span class="metric-dot"></span>NLP workflows via Google Cloud AI services</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 4 -->
+  <div class="project-case reveal" onclick="toggleProject(this)">
+    <div class="project-header">
+      <div>
+        <div class="project-num">Project 04 · Real-Time</div>
+        <div class="project-name">Real-Time Chat &<br><span style="color:var(--accent2)">Notification System</span></div>
+        <div class="project-subtitle">WebSocket + Pusher-based live communication platform with presence tracking, message broadcasting, and push notifications for field teams across 50+ clients.</div>
+        <div class="project-tags">
+          <span class="tag">WebSockets</span>
+          <span class="tag">Pusher</span>
+          <span class="tag">React.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">AWS Cognito</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <span class="project-impact-num">0ms</span>
+        <span class="project-impact-label">Broadcast Delay</span>
+        <div class="expand-icon">+</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-body-inner">
+        <div>
+          <div class="case-block-label">The Problem</div>
+          <div class="case-block-text">Field teams across 50+ businesses had no way to communicate in real-time, leading to coordination failures, delayed updates, and operational inefficiencies on the ground.</div>
+        </div>
+        <div>
+          <div class="case-block-label">The Solution</div>
+          <div class="case-block-text">Built a WebSocket-native real-time communication system using Pusher with presence tracking, message broadcasting, and push notifications — secured via AWS Cognito multi-tenant access.</div>
+        </div>
+        <div>
+          <div class="case-block-label">Impact & Metrics</div>
+          <div class="case-metrics">
+            <div class="metric-item"><span class="metric-dot"></span>Real-time comms for 50+ business teams</div>
+            <div class="metric-item"><span class="metric-dot"></span>Presence tracking + live message delivery</div>
+            <div class="metric-item"><span class="metric-dot"></span>Secure multi-tenant auth via AWS Cognito</div>
+            <div class="metric-item"><span class="metric-dot"></span>Push notifications across mobile + web</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">Technical Expertise</div>
+    <h2 class="section-title">The Stack</h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-icon">⚡</div>
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-list">
+        <div class="skill-item">React.js <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-item">Next.js <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+        <div class="skill-item">TypeScript <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        <div class="skill-item">Tailwind CSS <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-item">Redux <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+        <div class="skill-item">React Native <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <div class="skill-group-icon">⚙️</div>
+      <div class="skill-group-title">Backend & APIs</div>
+      <div class="skill-list">
+        <div class="skill-item">Node.js <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        <div class="skill-item">Laravel / PHP <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item">GraphQL <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+        <div class="skill-item">REST APIs <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-item">WebSockets <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item">MySQL / MSSQL <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <div class="skill-group-icon">🤖</div>
+      <div class="skill-group-title">AI & ML</div>
+      <div class="skill-list">
+        <div class="skill-item">Dialogflow CX <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        <div class="skill-item">Vertex AI <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+        <div class="skill-item">Synthflow <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+        <div class="skill-item">LLM Integration <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item">NLP Workflows <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-item">AI ERP Systems <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <div class="skill-group-icon">☁️</div>
+      <div class="skill-group-title">Cloud & DevOps</div>
+      <div class="skill-list">
+        <div class="skill-item">AWS (Cognito/EC2/S3) <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:83%"></div></div></div>
+        <div class="skill-item">Microsoft Azure <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+        <div class="skill-item">Google Cloud <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item">Git <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+        <div class="skill-item">Pusher <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item">Figma Handoff <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Differentiators -->
+<section id="different">
+  <div class="reveal">
+    <div class="section-label">Why Me</div>
+    <h2 class="section-title">What makes me different</h2>
+  </div>
+
+  <div class="diff-grid reveal">
+    <div class="diff-item" data-num="01">
+      <span class="diff-icon">🏗️</span>
+      <div class="diff-title">Real Production Systems</div>
+      <div class="diff-desc">Not side projects or tutorials. I've shipped systems handling real load for real businesses — from ERP platforms to AI voice assistants — with zero room for failure.</div>
+    </div>
+    <div class="diff-item" data-num="02">
+      <span class="diff-icon">🤖</span>
+      <div class="diff-title">AI + Full Stack Combination</div>
+      <div class="diff-desc">While most developers integrate APIs, I architect intelligent systems. Dialogflow, Vertex AI, LLMs, voice — combined with robust full-stack infrastructure.</div>
+    </div>
+    <div class="diff-item" data-num="03">
+      <span class="diff-icon">🌍</span>
+      <div class="diff-title">Global Client Experience</div>
+      <div class="diff-desc">Platforms I've built serve clients across the US, Europe, and the Middle East. I understand what it takes to build for multi-region scale and diverse requirements.</div>
+    </div>
+    <div class="diff-item" data-num="04">
+      <span class="diff-icon">🎨</span>
+      <div class="diff-title">Strong UI + System Thinking</div>
+      <div class="diff-desc">Beautiful UI and scalable architecture aren't opposites. I bring both — component libraries that cut dev time by 30%, paired with APIs that actually perform.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Experience</h2>
+  </div>
+
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div class="exp-date">2025<br>Present</div>
+      <div class="exp-content">
+        <div class="exp-company">Docbrella & Enjen AI · Contract</div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-desc">Independently architected and delivered a full-stack ERP system with procurement, inventory, warehouse, and shipping modules. Built reusable component libraries reducing UI dev time by ~30%. Drove end-to-end ownership across multiple client engagements — from requirements gathering through to production deployment.</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">2025</div>
+      <div class="exp-content">
+        <div class="exp-company">Arizon Digital Pvt Ltd</div>
+        <div class="exp-role">Senior Software Engineer</div>
+        <div class="exp-desc">Led frontend engineering for GES — a trade show management platform supporting 50+ global exhibitions. Integrated GraphQL APIs improving data retrieval efficiency by 25%. Shipped dynamic pricing engines, live inventory updates, and notification systems. Led Azure cloud migration for improved reliability.</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">2022–<br>2025</div>
+      <div class="exp-content">
+        <div class="exp-company">Onexfort</div>
+        <div class="exp-role">Full Stack Developer</div>
+        <div class="exp-desc">Built and maintained modular React.js component library across 5+ product modules. Developed real-time chat using WebSockets and Pusher for 50+ client businesses. Built AI chatbot with Dialogflow CX + Vertex AI, and voice assistant with Synthflow. Migrated legacy Laravel frontend to React.js, improving performance and UX by 30%. Delivered cross-platform mobile apps with React Native.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center">Get in Touch</div>
+    <h2 class="contact-headline reveal">
+      Let's build<br>something <em>impactful</em>
+    </h2>
+    <p class="contact-desc reveal">
+      I'm currently open to full-time roles, contracts, and consulting engagements — particularly for teams building AI-powered products, SaaS platforms, or real-time systems.
+    </p>
+
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" class="reveal">
+      <a href="mailto:aishwaryaanand103@gmail.com" class="btn-primary">
+        Send an Email →
+      </a>
+      <a href="tel:+918197911775" class="btn-outline">
+        Call Me
+      </a>
+    </div>
+
+    <div class="contact-links reveal">
+      <a href="mailto:aishwaryaanand103@gmail.com" class="contact-link">
+        ✉ aishwaryaanand103@gmail.com
+      </a>
+      <a href="tel:+918197911775" class="contact-link">
+        ☎ +91 81979 11775
+      </a>
+      <span class="contact-link" style="cursor:default">
+        📍 Chennai, India
+      </span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Aishwarya Anand. Designed & Built with <span>♥</span></p>
+  <p>React.js · Next.js · AI Systems · Built for Scale</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .project-case, .about-card, .skill-group, .diff-item').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.style.transform = 'translate(-50%, -50%) scale(1.8)');
+    el.addEventListener('mouseleave', () => ring.style.transform = 'translate(-50%, -50%) scale(1)');
+  });
+
+  // Theme toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  }
+
+  // Project accordion
+  function toggleProject(el) {
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.project-case').forEach(p => p.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Animate skill bars on scroll
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => bar.style.width = w, 100);
+        });
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.skills-grid').forEach(el => skillObserver.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = document.documentElement.dataset.theme === 'dark'
+        ? 'rgba(8,10,15,0.9)' : 'rgba(244,245,247,0.92)';
+    } else {
+      nav.style.background = document.documentElement.dataset.theme === 'dark'
+        ? 'rgba(8,10,15,0.6)' : 'rgba(244,245,247,0.7)';
+    }
+  });
+
+  // Counter animation for stats
+  function animateCounters() {
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const text = el.textContent;
+      const num = parseInt(text);
+      if (isNaN(num)) return;
+      const suffix = text.replace(/[0-9]/g, '');
+      let start = 0;
+      const step = num / 40;
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= num) { start = num; clearInterval(timer); }
+        el.innerHTML = Math.floor(start) + suffix.replace('%', '<span>%</span>').replace('+', '<span>+</span>');
+      }, 30);
+    });
+  }
+
+  const heroStats = document.querySelector('.hero-stats');
+  const statsObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateCounters(); statsObserver.disconnect(); }
+  }, { threshold: 0.5 });
+  if (heroStats) statsObserver.observe(heroStats);
+</script>
+</body>
+</html>
